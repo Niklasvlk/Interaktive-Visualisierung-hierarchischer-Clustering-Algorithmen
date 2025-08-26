@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Visualisierung von Clustering Algorithmen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <h1 style="text-align: center" class="modern-heading">Visualisierung von Clustering Algorithmen</h1>
+
+    <div class="form-row">
+        <form action="/start" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".csv">
+            <label for="algorithm">Wähle einen Algorithmus:</label>
+            <select id="algorithm" name="algorithm">
+                <!-- TODO: Falls ein neuer Algorithmus eingefügt wird muss an dieser Stelle eine weitere Option eingefügt werden. Diese sollte den namen des Algorithmus als value an das Backend zurückgeben und dieser sollte dann in der if-Abfrage Abgefangen werden. -->
+                <option value="DasguptaLong">Dasgupta & Long</option>
+                <option value="Dummy">Dummy</option>
+            </select>
+            <input type="submit" value="Starten">
+        </form>
+    </div>
+
+    <div id="main-container">
+        <div id="left-side">
+            <h2 class="modern-subheading">Hochgeladene Punktmenge</h2>
+
+            <div id="plot-container">
+                {{ plot_div|safe }}
+            </div>
+
+            <div class="button-container">
+                <form action="/stepBack" method="post" class="form-inline">
+                    <input type="submit" value="Schritt zurück" class="btn">
+                </form>
+                <form action="/stepForward" method="post" class="form-inline">
+                    <input type="submit" value="Schritt vor" class="btn">
+                </form>
+            </div>
+
+            <div id="step-display" style="text-align: center; margin-top: 10px;">
+                Aktueller Schritt: <span id="step">{{ step }}</span>
+            </div>
+        </div>
+
+        <div id="right-side">
+            <div id="pseudocode-block">
+                <h3 class="modern-subheading">Pseudocode</h3>
+                {{ boxes|safe }}
+            </div>
+
+            <div id="zusatzinfos-block">
+                <h4 class="modern-subheading">Zusatzinfos</h4>
+                <div id="right-low">
+                    {{ zusatzinfos|safe }}
+                </div>
+        </div>
+    </div>
+
+</body>
+</html>
